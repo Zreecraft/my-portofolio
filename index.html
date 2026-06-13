@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Difka Fauzan P.F. | UI/UX Designer & Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --content-bg: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: #262626;
+            --sidebar-bg: #111111;
+            --sidebar-text: #ffffff;
+            --canvas-shadow: 0 50px 100px -20px rgba(0,0,0,1);
+        }
+
+        .light-mode {
+            --bg-color: #e5e7eb;
+            --content-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-color: #d1d5db;
+            --sidebar-bg: #f9fafb;
+            --sidebar-text: #111827;
+            --canvas-shadow: 0 40px 80px -15px rgba(0,0,0,0.15);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden; 
+        }
+        
+        #content-wrapper {
+            background-color: var(--content-bg);
+            border-left: 2px solid var(--border-color);
+            transition: all 0.7s cubic-bezier(0.8, 0, 0.2, 1);
+            transform-origin: left center;
+            min-height: 100vh;
+            box-shadow: var(--canvas-shadow);
+        }
+
+        section { border-bottom: 2px solid var(--border-color) !important; }
+
+        .nav-active #content-wrapper {
+            transform: translateX(320px);
+            border-radius: 24px;
+            pointer-events: none;
+            filter: brightness(0.4);
+        }
+
+        #sidebar {
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateX(-40px);
+            visibility: hidden;
+        }
+        .nav-active #sidebar { opacity: 1; transform: translateX(0); visibility: visible; }
+
+        .laptop-screen { aspect-ratio: 16 / 9; border: 10px solid #1a1a1a; border-radius: 12px 12px 0 0; overflow: hidden; background: #000; }
+        .laptop-base { height: 10px; background: #333; border-radius: 0 0 12px 12px; width: 104%; margin-left: -2%; }
+        
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid var(--border-color); }
+        .light-mode .glass-card { background: rgba(0, 0, 0, 0.04); }
+
+        /* Sembunyikan scrollbar bawaan slider agar bersih */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased font-medium">
+
+    <div id="close-hitbox" class="fixed inset-0 z-[60] hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-[320px] z-[70] flex flex-col justify-center py-10 px-8 pointer-events-none overflow-y-auto">
+        <div class="pointer-events-auto flex flex-col items-center text-center gap-10 w-full">
+            
+            <div class="flex flex-col items-center w-full">
+                <div class="w-32 h-32 rounded-full border-[3px] border-blue-500 p-1 mb-4 flex items-center justify-center bg-black overflow-hidden">
+                    <img src="Mukasaya.jpeg" alt="Profile" class="w-full h-full rounded-full object-cover object-[center_20%]">
+                </div>
+                <h2 class="text-3xl font-extrabold uppercase tracking-tighter italic">Difka Fauzan</h2>
+                <p class="text-sm font-bold text-gray-500 mt-1 italic"><span class="text-blue-500">RPL</span> (Rekayasa perangakt Lunak)</p>
+            </div>
+
+            <nav class="flex flex-col gap-4 font-extrabold text-xl md:text-2xl uppercase tracking-tighter italic w-full border-y border-white/10 py-6">
+                <a href="#hero" class="hover:text-blue-500 transition-colors py-1">Home</a>
+                <a href="#skills" class="hover:text-blue-500 transition-colors py-1">Skill</a>
+                <a href="#projects" class="hover:text-blue-500 transition-colors py-1">Project</a>
+                <a href="#certificates" class="hover:text-blue-500 transition-colors py-1">Sertifikat</a>
+            </nav>
+
+            <div class="mt-2 flex flex-col items-center gap-5 w-full">
+                <p class="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest italic">Connect with me</p>
+                <div class="flex gap-4">
+                    <a href="https://wa.me/qr/KKDOBESSD54SC1" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-[#25D366] flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/zandewarka_?igsh=MWVjeDIzeXNpZXljNw==" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://github.com/Zreecraft" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-[#333] flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="mailto:difkafauzan27@gmail.com" class="w-11 h-11 rounded-full bg-[#EA4335] flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <div id="content-wrapper" class="relative z-[65]">
+        <nav class="fixed top-8 left-8 right-8 z-[100] flex justify-between items-center">
+            <button id="menuBtn" class="group flex items-center gap-4 focus:outline-none bg-black/5 backdrop-blur-xl p-4 rounded-2xl border border-white/10 transition-all hover:border-blue-500">
+                <div class="flex flex-col gap-1.5 items-start">
+                    <span class="w-8 h-0.5 bg-current"></span>
+                    <span class="w-6 h-0.5 bg-current"></span>
+                </div>
+                <span class="text-[10px] font-bold tracking-[0.3em] uppercase opacity-60">Menu</span>
+            </button>
+
+            <button id="themeToggle" class="p-4 bg-black/5 backdrop-blur-xl rounded-2xl border border-white/10 hover:scale-110 transition-all">
+                <span id="themeIcon" class="text-xl">🌙</span>
+            </button>
+        </nav>
+
+        <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center px-8 text-center">
+            <p class="text-blue-500 font-mono mb-4 tracking-[0.4em] uppercase text-xs font-bold italic">Student & UI/UX Design Enthusiast</p>
+            <h1 class="text-6xl md:text-[9.5rem] font-extrabold tracking-tighter leading-none mb-10 italic uppercase">DIFKA FAUZAN.</h1>
+            <p class="text-gray-400 text-lg md:text-2xl max-w-2xl mx-auto font-light leading-relaxed italic" style="color: var(--text-muted);">
+                Siswa RPL yang berfokus pada <span class="text-blue-500 font-semibold italic">UI/UX</span>. Sedang mencari peluang magang.
+            </p>
+        </section>
+
+        <section id="skills" class="py-32 px-8 lg:px-32">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-sm font-mono text-blue-500 uppercase tracking-[0.3em] mb-12 italic font-bold">/ Keahlian</h2>
+                    <div class="border-l-4 border-blue-600 pl-8 group">
+                        <h4 class="text-4xl font-extrabold tracking-tighter italic uppercase group-hover:text-blue-500 transition-colors">Visual Design</h4>
+                        <p class="mt-2 font-light italic text-lg" style="color: var(--text-muted);">Eksplorasi antarmuka pengguna di Figma.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-12 rounded-[40px] grid grid-cols-3 gap-8 text-center shadow-xl">
+                    <div class="flex flex-col items-center gap-3">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="w-12 h-12" alt="VSCode">
+                        <span class="text-[10px] font-bold uppercase tracking-widest italic">VS Code</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" class="w-12 h-12" alt="Figma">
+                        <span class="text-[10px] font-bold uppercase tracking-widest italic">Figma</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <img src="https://www.vectorlogo.zone/logos/canva/canva-icon.svg" class="w-12 h-12" alt="Canva Logo">
+                        <span class="text-[10px] font-bold uppercase tracking-widest italic">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-32 px-8 lg:px-32 overflow-hidden">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-sm font-mono text-blue-500 uppercase tracking-[0.3em] mb-2 italic font-bold">/ Portofolio</h2>
+                    <h3 class="text-4xl font-extrabold uppercase tracking-tighter italic">Featured Projects</h3>
+                </div>
+                <div class="flex gap-4">
+                    <button id="prevBtn" class="w-14 h-14 rounded-2xl border border-white/10 flex items-center justify-center bg-black/5 text-xl font-bold transition-all hover:border-blue-500 active:scale-95">←</button>
+                    <button id="nextBtn" class="w-14 h-14 rounded-2xl border border-white/10 flex items-center justify-center bg-black/5 text-xl font-bold transition-all hover:border-blue-500 active:scale-95">→</button>
+                </div>
+            </div>
+
+            <div id="sliderContainer" class="flex gap-10 overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar pb-8">
+                
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="pjbl.png" alt="Project Bast Learning" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">Project Bast Learning</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Perancangan UI/UX menyeluruh yang berfokus pada pengalaman pengguna dalam mengakses modul pembelajaran digital secara interaktif.</p>
+                </div>
+
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="lomba.png" alt="Project Lomba UI/UX" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">UI/UX Competition Project</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Karya kompetisi desain antarmuka tingkat nasional yang berhasil menembus peringkat Top 10 melalui keunggulan riset pengguna dan mikro-interaksi figma.</p>
+                </div>
+
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="smartgym.png" alt="Project Smart GYM" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">Smart GYM Ecosystem</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Proyek Tugas Akhir sekolah berupa perancangan sistem berbasis IoT untuk monitoring alat olahraga dan kuota kunjungan gym secara real-time.</p>
+                </div>
+
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="nikahan.png" alt="Wedding Vendor Platform" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">Wedding Services & E-Invitation</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Platform profil digital vendor pernikahan terintegrasi yang menyediakan katalog dekorasi, katering, serta fitur pembuatan undangan online.</p>
+                </div>
+                
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="parkir.png" alt="Dashboard Parkir Otomatis" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">Automated Parking Dashboard</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Pengembangan bagian antarmuka (dashboard) untuk sistem manajemen parkir berbasis IoT guna memantau ketersediaan slot kendaraan.</p>
+                </div>
+
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="wisata.png" alt="Project Tiketing Wisata" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">IoT Smart Tour Ticketing</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Proyek komersial pengerjaan sistem integrasi IoT untuk loket karcis wisata otomatis guna mempercepat proses manajemen masuk pengunjung.</p>
+                </div>
+
+                <div class="group flex flex-col w-[85vw] md:w-[45vw] lg:w-[35vw] shrink-0 snap-start">
+                    <div class="laptop-screen relative border border-white/10 shadow-2xl">
+                        <img src="opentrip.png" alt="Project Opentrip and splitbill" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="laptop-base"></div>
+                    <h3 class="text-3xl font-extrabold mt-6 uppercase tracking-tighter italic">Trip Planner & Shared-Cost Platform</h3>
+                    <p class="mt-4 font-light italic text-lg line-clamp-3" style="color: var(--text-muted);">Aplikasi web penjadwalan itinerary perjalanan wisata dinamis yang dilengkapi fitur kalkulator patungan biaya otomatis untuk rombongan.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="certificates" class="py-32 px-8 lg:px-32">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center group glass-card p-6 rounded-3xl border shadow-2xl">
+                    <div class="overflow-hidden bg-white/5 rounded-xl mb-6 border border-white/10">
+                        <img src="simetri.jpg" alt="Sertifikat Simetri 2025" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <p class="font-bold uppercase tracking-tight italic">SIMETRI 2025</p>
+                </div>
+                <div class="text-center group glass-card p-6 rounded-3xl border shadow-2xl">
+                    <div class="overflow-hidden bg-white/5 rounded-xl mb-6 border border-white/10">
+                        <img src="bali.jpg" alt="Sertifikat Bali Project" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <p class="font-bold uppercase tracking-tight italic">Bali Project</p>
+                </div>
+                <div class="text-center group glass-card p-6 rounded-3xl border shadow-2xl">
+                    <div class="overflow-hidden bg-white/5 rounded-xl mb-6 border border-white/10 flex items-center justify-center bg-gray-900" style="aspect-ratio: 4/3;">
+                        <img src="sertifpjbl.jpeg" alt="Sertifikat PJBL" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <p class="font-bold uppercase tracking-tight italic">PJBL Certificate</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-24 text-center">
+            <h2 class="text-5xl font-extrabold uppercase italic tracking-tighter leading-none mb-4">DIFKA FAUZAN P.F.</h2>
+            <p class="text-gray-500 text-[10px] font-mono tracking-[0.5em] uppercase mt-4 italic">Surabaya, Indonesia &bull; © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        const mainWrapper = document.getElementById('content-wrapper');
+        const overlay = document.getElementById('close-hitbox');
+
+        // Selektor Slider Baru
+        const sliderContainer = document.getElementById('sliderContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function toggleMenu() {
+            body.classList.toggle('nav-active');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        overlay.addEventListener('click', toggleMenu);
+        mainWrapper.addEventListener('click', () => {
+            if(body.classList.contains('nav-active')) toggleMenu();
+        });
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            themeIcon.innerText = body.classList.contains('light-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+        });
+
+        if(localStorage.getItem('theme') === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.innerText = '☀️';
+        }
+
+        // Logika Penggeser Slider Project Otomatis
+        nextBtn.addEventListener('click', () => {
+            // Geser ke kanan sebanyak lebar satu card project
+            const cardWidth = sliderContainer.firstElementChild.clientWidth + 40; 
+            sliderContainer.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            // Geser ke kiri
+            const cardWidth = sliderContainer.firstElementChild.clientWidth + 40;
+            sliderContainer.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
