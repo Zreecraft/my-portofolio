@@ -212,3 +212,6 @@ body{transition:background .25s,color .25s}.header{background:var(--nav-bg)}.nav
 .floating-stage.offscreen .floating-slot{animation-play-state:paused}
 body:has(dialog[open]) .floating-slot{animation-play-state:paused}
 @media(max-width:600px){.case-flow{display:grid;gap:9px}.case-flow-step{align-items:center;display:flex;flex-direction:column;gap:7px}.case-flow-step>span{width:100%;text-align:center}.case-flow-step svg{transform:rotate(90deg)}}
+
+/* Certificate collection and achievement */
+.mage-achievement{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.5}.cert-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cert-grid span{gap:8px}.cert-grid span svg{flex-shrink:0}@media(max-width:800px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cert-grid{grid-template-columns:1fr}}

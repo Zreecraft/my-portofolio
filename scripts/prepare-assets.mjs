@@ -1,5 +1,5 @@
 import { mkdir, copyFile, access, rm } from 'node:fs/promises';
-const images=['Mukasaya.jpeg','Simetri.jpg','bali.jpg','sertifpjbl.jpeg','arsena.webp','film.webp','opentrip.webp','smartgym.webp'];
+const images=['Mukasaya.jpeg','Simetri.jpg','bali.jpg','sertifpjbl.jpeg','arsena.webp','film.webp','opentrip.webp','smartgym.webp','mage12-workshop.webp'];
 await mkdir('public/images',{recursive:true});
 await Promise.all(['arsena.png','film.png','opentrip.png','smartgym.png'].map(name=>rm('public/images/'+name,{force:true})));
 await Promise.all(images.map(name=>copyFile(name,'public/images/'+name)));
