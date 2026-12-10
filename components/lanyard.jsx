@@ -3,14 +3,19 @@ import {motion,useMotionValue,useSpring,useTransform,useReducedMotion} from 'mot
 import {useRef} from 'react';
 import {imagePath} from './projects';
 export default function Lanyard(){
- const x=useMotionValue(0), y=useMotionValue(0), sx=useSpring(x,{stiffness:115,damping:12}),sy=useSpring(y,{stiffness:115,damping:12});
- const rot=useTransform(sx,[-150,150],[-19,19]);
- const strap=useTransform([sx,sy],([a,b])=>`M 180 -24 C 180 45, ${180+Number(a)*.8} 60, ${180+Number(a)} ${112+Number(b)}`);
- const reduce=useReducedMotion();
- const last=useRef({x:0,y:0});
- return <div className="lanyard"><div className="lanyard-orbit"/><div className="lanyard-cross">+</div><div className="lanyard-cross second">+</div>
- <svg className="strap" viewBox="0 0 360 450" aria-hidden="true"><motion.path d={strap} stroke="#050608" strokeWidth="19" fill="none"/><motion.path d={strap} stroke="#a8ee80" strokeWidth="11" fill="none"/><motion.path d={strap} stroke="#355536" strokeWidth="1" strokeDasharray="5 6" fill="none"/></svg>
- <motion.div className="badge-card" style={{x:sx,y:sy,rotate:rot}} initial={reduce?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.7}} onPointerDown={e=>{if(reduce)return;last.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){x.set(Math.max(-95,Math.min(95,x.get()+e.clientX-last.current.x)));y.set(Math.max(-30,Math.min(85,y.get()+e.clientY-last.current.y)));last.current={x:e.clientX,y:e.clientY};}}} onPointerUp={()=>{x.set(0);y.set(0)}} onPointerCancel={()=>{x.set(0);y.set(0)}} onLostPointerCapture={()=>{x.set(0);y.set(0)}}>
- <div className="badge-clip"/><div className="badge-top"><span>DF / ACCESS</span><span>01</span></div><div className="badge-photo"><img src={imagePath('Mukasaya.jpeg')} alt="Difka Fauzan"/><span>ENGINEERING<br/>+ DESIGN</span></div><div className="badge-bottom"><strong>DIFKA<br/>FAUZAN.</strong><div className="barcode" aria-hidden="true"/></div></motion.div>
- <span className="drag-label">↳ DRAG THE BADGE</span></div>
+ const x=useMotionValue(0),y=useMotionValue(0);
+ const sx=useSpring(x,{stiffness:93,damping:11,mass:1}),sy=useSpring(y,{stiffness:100,damping:13,mass:1});
+ const rotate=useTransform(sx,[-130,130],[-16,16]);
+ const rotateY=useTransform(sx,[-130,130],[22,-22]);
+ const rotateX=useTransform(sy,[-90,100],[-13,13]);
+ const strap=useTransform([sx,sy],([a,b])=>`M 200 -20 C 200 24, ${200+a*.38} 42, ${200+a} ${116+b}`);
+ const reduce=useReducedMotion(),last=useRef({x:0,y:0});
+ const reset=()=>{x.set(0);y.set(0)};
+ return <div className="lanyard-stage">
+ <svg className="lanyard-strap" viewBox="0 0 400 460" aria-hidden="true" preserveAspectRatio="none"><motion.path d={strap} stroke="#111" strokeWidth="22" strokeLinecap="round" fill="none"/><motion.path d={strap} stroke="#545454" strokeWidth="16" fill="none"/><motion.path d={strap} stroke="#a2a2a2" strokeWidth="1.2" strokeDasharray="3 6" fill="none"/></svg>
+ <motion.div className="id-card" style={{x:sx,y:sy,rotate,rotateY,rotateX}} initial={reduce?false:{opacity:0}} animate={{opacity:1}} transition={{delay:.25,duration:.85}} role="group" aria-label="Interactive identity card" onPointerDown={e=>{if(reduce)return;last.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){x.set(Math.max(-75,Math.min(75,x.get()+e.clientX-last.current.x)));y.set(Math.max(-25,Math.min(68,y.get()+e.clientY-last.current.y)));last.current={x:e.clientX,y:e.clientY}}}} onPointerUp={reset} onPointerCancel={reset} onLostPointerCapture={reset}>
+ <div className="id-clip"/><div className="id-top"><span>Difka Fauzan</span><span>Portfolio</span></div>
+ <div className="id-photo"><img draggable="false" src={imagePath(process.env.NEXT_PUBLIC_PORTRAIT||'Mukasaya.jpeg')} alt="Difka Fauzan"/></div>
+ <div className="id-bottom"><strong>Difka Fauzan.</strong><span>Software Engineering<br/>UI/UX Design</span></div></motion.div><span className="lanyard-hint">Drag the card</span>
+ </div>
 }
