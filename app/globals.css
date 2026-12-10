@@ -25,3 +25,14 @@ body{transition:background .25s,color .25s}.header{background:var(--nav-bg)}.nav
 .dialog{width:min(740px,calc(100% - 30px))}
 .dialog-image .pending-image{position:absolute;inset:0}
 .wall-window:before,.wall-window:after{display:none}
+/* Alternate original light and dark project artwork, independent of site theme. */
+.wall-card.light-preview{background:#f8f8f7;color:#191919}.wall-card.light-preview .wall-image{background:#f8f8f7}
+.wall-card.dark-preview{background:#272727;color:#f6f6f6}.wall-card.dark-preview .wall-image{background:#121212}
+.wall-card.cineverse-preview .wall-image img{filter:brightness(1.18)}
+.dialog-image.cineverse-preview img{filter:brightness(1.1)}
+.lanyard-hint{bottom:auto;top:85px;right:0;text-align:right}
+@media(max-width:600px){.lanyard-hint{top:85px;right:0}}
+/* Internship screenshots are naturally wider than the older 16:10 images. */
+.wall-card.wide-preview{width:clamp(236px,24.72vw,344px)}
+.wall-card.wide-preview .wall-image,.dialog-image.wide-preview{aspect-ratio:1920/1118}
+@media(max-width:600px){.wall-card.wide-preview{width:247px}}
