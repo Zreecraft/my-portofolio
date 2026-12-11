@@ -6,3 +6,6 @@
 /index.txt linguist-generated=true
 /__next*.txt linguist-generated=true
 /images/** linguist-generated=true
+
+# Authored stylesheet, not generated output.
+/app/globals.css linguist-generated=false linguist-detectable=true linguist-language=CSS
